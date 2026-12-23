@@ -73,19 +73,6 @@ scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Contact form submission
-const contactForm = document.getElementById('contactForm');
-const formMessage = document.getElementById('formMessage');
-
-contactForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  formMessage.textContent = '✓ Thank you! Your message has been sent successfully.';
-  contactForm.reset();
-
-  setTimeout(() => {
-    formMessage.textContent = '';
-  }, 5000);
-});
 
 // Fade-in animation on scroll
 const observerOptions = {
