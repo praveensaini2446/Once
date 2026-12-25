@@ -1,12 +1,14 @@
 // ============================================
 // IMPORTS (Must be at the top)
 // ============================================
-import { db } from './firebase-config.js';
+import { db, auth } from './firebase-config.js';
 import { 
   collection, 
   getDocs,
   addDoc,
-  serverTimestamp
+  serverTimestamp,
+  doc,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { showToast } from './toast.js';
 
@@ -150,6 +152,9 @@ async function loadMenuFromFirestore() {
 
     // Attach cart listeners after items are loaded
     attachCartListeners();
+
+    // Attach review listeners after items are loaded
+    attachReviewListeners();
 
     // Re-apply fade-in animation to newly loaded items
     applyFadeInAnimation();
@@ -302,6 +307,122 @@ if (contactForm) {
       showToast('Something went wrong. Please try again.', 'error');
       console.error('Error:', error);
     }
+  });
+}
+
+// ============================================
+// REVIEW SYSTEM
+// ============================================
+const reviewModal = document.getElementById('reviewModal');
+const closeReviewModal = document.getElementById('closeReviewModal');
+const reviewForm = document.getElementById('reviewForm');
+const reviewItemName = document.getElementById('reviewItemName');
+const starRating = document.getElementById('starRating');
+const selectedRatingInput = document.getElementById('selectedRating');
+const reviewComment = document.getElementById('reviewComment');
+
+let currentReviewItemId = null;
+
+// Open modal when "Write Review" clicked
+function attachReviewListeners() {
+  document.querySelectorAll('.review-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!auth.currentUser) {
+        showToast('Please login to write a review', 'error');
+        return;
+      }
+      currentReviewItemId = btn.getAttribute('data-id');
+      if (reviewItemName) reviewItemName.textContent = btn.getAttribute('data-name');
+      reviewModal?.classList.add('active');
+    });
+  });
+}
+
+// Star rating click
+starRating?.querySelectorAll('.star').forEach(star => {
+  star.addEventListener('click', () => {
+    const value = star.getAttribute('data-value');
+    selectedRatingInput.value = value;
+
+    starRating.querySelectorAll('.star').forEach(s => {
+      s.classList.toggle('active', s.getAttribute('data-value') <= value);
+    });
+  });
+});
+
+// Close modal
+closeReviewModal?.addEventListener('click', () => {
+  reviewModal.classList.remove('active');
+  resetReviewForm();
+});
+
+function resetReviewForm() {
+  reviewForm?.reset();
+  if (selectedRatingInput) selectedRatingInput.value = 0;
+  starRating?.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+}
+
+// Submit review
+reviewForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const rating = parseInt(selectedRatingInput.value);
+  const comment = reviewComment.value.trim();
+
+  if (rating === 0) {
+    showToast('Please select a star rating', 'error');
+    return;
+  }
+
+  try {
+    // Add review document
+    await addDoc(collection(db, 'reviews'), {
+      item_id: currentReviewItemId,
+      user_id: auth.currentUser.uid,
+      user_name: auth.currentUser.displayName || auth.currentUser.email,
+      rating: rating,
+      comment: comment,
+      created_at: serverTimestamp()
+    });
+
+    // Update item's average rating
+    await updateItemRating(currentReviewItemId);
+
+    showToast('Review submitted! Thank you 🎉', 'success');
+    reviewModal.classList.remove('active');
+    resetReviewForm();
+
+    // Reload menu to show updated rating
+    loadMenuFromFirestore();
+
+  } catch (error) {
+    showToast('Error submitting review. Try again.', 'error');
+    console.error(error);
+  }
+});
+
+// Recalculate average rating for an item
+async function updateItemRating(itemId) {
+  const reviewsRef = collection(db, 'reviews');
+  const snapshot = await getDocs(reviewsRef);
+
+  let total = 0;
+  let count = 0;
+
+  snapshot.forEach(docSnap => {
+    const review = docSnap.data();
+    if (review.item_id === itemId) {
+      total += review.rating;
+      count++;
+    }
+  });
+
+  const average = count > 0 ? (total / count).toFixed(1) : 0;
+
+  const itemRef = doc(db, 'menu_items', itemId);
+  await updateDoc(itemRef, {
+    rating: parseFloat(average),
+    reviewCount: count
   });
 }
 
