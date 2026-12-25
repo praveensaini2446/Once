@@ -11,6 +11,24 @@ import { showToast } from './toast.js';
 // ============================================
 // SHOPPING CART SYSTEM
 // ============================================
+function showSpinner(containerId) {
+  const container = document.getElementById(containerId);
+  if (container) {
+    container.innerHTML = `
+      <div class="spinner-container">
+        <div class="spinner"></div>
+        <p class="loading-text">Loading...</p>
+      </div>
+    `;
+  }
+}
+
+function hideSpinner(containerId) {
+  const container = document.getElementById(containerId);
+  const spinner = container?.querySelector('.spinner-container');
+  if (spinner) spinner.remove();
+}
+
 function getCart() {
   return JSON.parse(localStorage.getItem('cart')) || [];
 }
