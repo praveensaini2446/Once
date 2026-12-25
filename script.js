@@ -1,32 +1,74 @@
-// Mobile menu toggle
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-  hamburger.classList.toggle('active');
-});
-
-// Close menu when link clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-  });
-});
-
-// Menu tabs
+// ============================================
+// IMPORTS (Must be at the top)
+// ============================================
 import { db } from './firebase-config.js';
 import { 
   collection, 
-  getDocs,
-  query,
-  orderBy 
+  getDocs 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// ===== LOAD MENU FROM FIRESTORE =====
+// ============================================
+// SHOPPING CART SYSTEM
+// ============================================
+function getCart() {
+  return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function addToCart(id, name, price, icon) {
+  let cart = getCart();
+  const existingItem = cart.find(item => item.id === id);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ id, name, price, icon, quantity: 1 });
+  }
+
+  saveCart(cart);
+}
+
+function updateCartCount() {
+  const cart = getCart();
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCountEl = document.getElementById('cartCount');
+  if (cartCountEl) {
+    cartCountEl.textContent = totalItems;
+    cartCountEl.style.display = totalItems > 0 ? 'flex' : 'none';
+  }
+}
+
+function attachCartListeners() {
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const target = e.target;
+      const id = target.getAttribute('data-id');
+      const name = target.getAttribute('data-name');
+      const price = parseFloat(target.getAttribute('data-price'));
+      const icon = target.getAttribute('data-icon');
+
+      addToCart(id, name, price, icon);
+
+      target.textContent = '✓ Added!';
+      target.style.background = '#27ae60';
+      setTimeout(() => {
+        target.textContent = 'Add to Cart';
+        target.style.background = '';
+      }, 1500);
+    });
+  });
+}
+
+// ============================================
+// LOAD MENU FROM FIRESTORE
+// ============================================
 async function loadMenuFromFirestore() {
   const categories = ['coffee', 'food', 'desserts'];
-  
+
   // Clear existing hardcoded HTML
   categories.forEach(cat => {
     const container = document.getElementById(cat);
@@ -70,18 +112,60 @@ async function loadMenuFromFirestore() {
       }
     });
 
-    // Attach cart button listeners AFTER items are loaded
+    // Attach cart listeners after items are loaded
     attachCartListeners();
+
+    // Re-apply fade-in animation to newly loaded items
+    applyFadeInAnimation();
 
   } catch (error) {
     console.error('Error loading menu:', error);
   }
 }
 
-// Call this when page loads
-document.addEventListener('DOMContentLoaded', loadMenuFromFirestore);
+// ============================================
+// MOBILE MENU TOGGLE
+// ============================================
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
 
-// Smooth scroll for nav links
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  hamburger.classList.toggle('active');
+});
+
+// Close menu when link clicked
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+  });
+});
+
+// ============================================
+// MENU TABS (Coffee / Food / Desserts)
+// ============================================
+const tabBtns = document.querySelectorAll('.tab-btn');
+const menuGrids = document.querySelectorAll('.menu-grid');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.getAttribute('data-tab');
+
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    menuGrids.forEach(grid => {
+      grid.classList.remove('active');
+      if (grid.id === tab) {
+        grid.classList.add('active');
+      }
+    });
+  });
+});
+
+// ============================================
+// SMOOTH SCROLL FOR NAV LINKS
+// ============================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
@@ -95,7 +179,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Navbar background on scroll
+// ============================================
+// NAVBAR BACKGROUND ON SCROLL
+// ============================================
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 50) {
@@ -105,7 +191,9 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Scroll to top button
+// ============================================
+// SCROLL TO TOP BUTTON
+// ============================================
 const scrollTopBtn = document.getElementById('scrollTop');
 
 window.addEventListener('scroll', () => {
@@ -120,8 +208,9 @@ scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-
-// Fade-in animation on scroll
+// ============================================
+// FADE-IN ANIMATION ON SCROLL
+// ============================================
 const observerOptions = {
   threshold: 0.1
 };
@@ -135,9 +224,20 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-document.querySelectorAll('.menu-item, .gallery-item, .testimonial-card').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'all 0.6s ease';
-  observer.observe(el);
+function applyFadeInAnimation() {
+  document.querySelectorAll('.menu-item, .gallery-item, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+  });
+}
+
+// ============================================
+// INITIALIZE ON PAGE LOAD
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadMenuFromFirestore();
+  updateCartCount();
+  applyFadeInAnimation(); // for gallery & testimonials (non-menu items)
 });
