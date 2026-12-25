@@ -487,3 +487,52 @@ footer {
     flex-direction: column;
   }
 }
+/* ===== REVIEWS ===== */
+.item-rating {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.item-rating .stars {
+  color: #f39c12;
+  font-weight: 600;
+}
+
+.review-btn {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.review-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.star-rating .star {
+  cursor: pointer;
+  color: #ddd;
+  transition: 0.2s;
+}
+
+.star-rating .star.active {
+  color: #f39c12;
+}
