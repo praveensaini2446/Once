@@ -7,8 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <script type="module" src="auth-check.js"></script>
-  <script type="module" src="contact-script.js"></script>
-  
+<script type="module" src="contact-script.js"></script>
 </head>
 <body>
 
@@ -22,6 +21,25 @@
       <li><a href="#menu">Menu</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="cart.html" style="position: relative;">
+          🛒 Cart
+          <span id="cartCount" style="
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+          ">0</span>
+        </a>
+      </li>
       <li><a href="login.html" id="authLink">Login</a></li>
     </ul>
     <div class="hamburger" id="hamburger">
@@ -64,96 +82,15 @@
     </div>
 
     <div class="menu-grid active" id="coffee">
-      <div class="menu-item">
-        <div class="menu-item-icon">☕</div>
-        <h3>Espresso</h3>
-        <p>Rich and bold single shot</p>
-        <span class="price">$3.50</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🥛</div>
-        <h3>Cappuccino</h3>
-        <p>Espresso with steamed milk foam</p>
-        <span class="price">$4.50</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">☕</div>
-        <h3>Latte</h3>
-        <p>Smooth espresso with creamy milk</p>
-        <span class="price">$4.75</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🧊</div>
-        <h3>Iced Coffee</h3>
-        <p>Cold brew over ice</p>
-        <span class="price">$4.00</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🍫</div>
-        <h3>Mocha</h3>
-        <p>Espresso with chocolate & milk</p>
-        <span class="price">$5.00</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🌿</div>
-        <h3>Matcha Latte</h3>
-        <p>Japanese green tea with milk</p>
-        <span class="price">$5.25</span>
-      </div>
+      <!-- Items load dynamically from Firestore -->
     </div>
 
     <div class="menu-grid" id="food">
-      <div class="menu-item">
-        <div class="menu-item-icon">🥪</div>
-        <h3>Club Sandwich</h3>
-        <p>Triple layer with chicken & veggies</p>
-        <span class="price">$8.50</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🥐</div>
-        <h3>Croissant</h3>
-        <p>Buttery, flaky French pastry</p>
-        <span class="price">$3.75</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🥗</div>
-        <h3>Caesar Salad</h3>
-        <p>Fresh romaine with parmesan</p>
-        <span class="price">$7.50</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🍳</div>
-        <h3>Avocado Toast</h3>
-        <p>Sourdough with smashed avocado</p>
-        <span class="price">$6.50</span>
-      </div>
+      <!-- Items load dynamically from Firestore -->
     </div>
 
     <div class="menu-grid" id="desserts">
-      <div class="menu-item">
-        <div class="menu-item-icon">🍰</div>
-        <h3>Cheesecake</h3>
-        <p>Classic New York style</p>
-        <span class="price">$5.50</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🍩</div>
-        <h3>Chocolate Donut</h3>
-        <p>Glazed with chocolate icing</p>
-        <span class="price">$2.75</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🧁</div>
-        <h3>Muffin</h3>
-        <p>Blueberry or chocolate chip</p>
-        <span class="price">$3.25</span>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon">🍪</div>
-        <h3>Cookies</h3>
-        <p>Fresh baked daily</p>
-        <span class="price">$2.50</span>
-      </div>
+      <!-- Items load dynamically from Firestore -->
     </div>
   </div>
 </section>
@@ -236,6 +173,7 @@
 
 <button id="scrollTop" title="Go to top">↑</button>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
+
