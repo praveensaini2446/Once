@@ -11,6 +11,31 @@
 <script type="module" src="auth-check.js"></script>
 <script type="module" src="contact-script.js"></script>
 </head>
+  <!-- Review Modal -->
+<div id="reviewModal" class="review-modal">
+  <div class="review-modal-content">
+    <span class="close-modal" id="closeReviewModal">&times;</span>
+    <h3>Review: <span id="reviewItemName"></span></h3>
+    
+    <form id="reviewForm">
+      <label>Your Rating:</label>
+      <div class="star-rating" id="starRating">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
+      </div>
+      <input type="hidden" id="selectedRating" value="0">
+
+      <label for="reviewComment">Your Review:</label>
+      <textarea id="reviewComment" rows="4" placeholder="Share your experience..." required></textarea>
+
+      <button type="submit" class="btn">Submit Review</button>
+    </form>
+  </div>
+</div>
+  
 <body>
 
 <!-- Navbar -->
