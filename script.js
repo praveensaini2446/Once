@@ -89,20 +89,30 @@ async function loadMenuFromFirestore() {
       const itemId = docSnap.id;
 
       const menuItemHTML = `
-        <div class="menu-item">
-          <div class="menu-item-icon">${item.icon}</div>
-          <h3>${item.name}</h3>
-          <p>${item.description}</p>
-          <span class="price">$${item.price.toFixed(2)}</span>
-          <button class="add-to-cart-btn" 
-                  data-id="${itemId}" 
-                  data-name="${item.name}" 
-                  data-price="${item.price}"
-                  data-icon="${item.icon}">
-            Add to Cart
-          </button>
-        </div>
-      `;
+  <div class="menu-item">
+    <div class="menu-item-icon">${item.icon}</div>
+    <h3>${item.name}</h3>
+    <p>${item.description}</p>
+    <div class="item-rating" data-item-id="${itemId}">
+      <span class="stars">⭐ ${item.rating || 'N/A'}</span>
+      <span class="review-count">(${item.reviewCount || 0} reviews)</span>
+    </div>
+    <span class="price">$${item.price.toFixed(2)}</span>
+    <button class="add-to-cart-btn" 
+            data-id="${itemId}" 
+            data-name="${item.name}" 
+            data-price="${item.price}"
+            data-icon="${item.icon}">
+      Add to Cart
+    </button>
+    <button class="review-btn" 
+            data-id="${itemId}" 
+            data-name="${item.name}">
+      ✍️ Write Review
+    </button>
+  </div>
+`;
+      
 
       const container = document.getElementById(item.category);
       if (container) {
