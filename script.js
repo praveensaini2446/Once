@@ -4,12 +4,14 @@
 import { db } from './firebase-config.js';
 import { 
   collection, 
-  getDocs 
+  getDocs,
+  addDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { showToast } from './toast.js';
 
 // ============================================
-// SHOPPING CART SYSTEM
+// SPINNER HELPERS
 // ============================================
 function showSpinner(containerId) {
   const container = document.getElementById(containerId);
@@ -29,6 +31,9 @@ function hideSpinner(containerId) {
   if (spinner) spinner.remove();
 }
 
+// ============================================
+// SHOPPING CART SYSTEM
+// ============================================
 function getCart() {
   return JSON.parse(localStorage.getItem('cart')) || [];
 }
@@ -95,8 +100,10 @@ async function loadMenuFromFirestore() {
   });
 
   try {
+    showSpinner('coffee');
     const menuRef = collection(db, 'menu_items');
     const snapshot = await getDocs(menuRef);
+    hideSpinner('coffee');
 
     if (snapshot.empty) {
       console.warn('No menu items found in Firestore');
@@ -148,6 +155,8 @@ async function loadMenuFromFirestore() {
     applyFadeInAnimation();
 
   } catch (error) {
+    hideSpinner('coffee');
+    showToast('Failed to load menu. Please refresh.', 'error');
     console.error('Error loading menu:', error);
   }
 }
@@ -158,10 +167,12 @@ async function loadMenuFromFirestore() {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-  hamburger.classList.toggle('active');
-});
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  });
+}
 
 // Close menu when link clicked
 document.querySelectorAll('.nav-links a').forEach(link => {
@@ -259,6 +270,38 @@ function applyFadeInAnimation() {
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'all 0.6s ease';
     observer.observe(el);
+  });
+}
+
+// ============================================
+// CONTACT FORM
+// ============================================
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = contactForm.querySelector('input[type="text"]').value.trim();
+    const email = contactForm.querySelector('input[type="email"]').value.trim();
+    const message = contactForm.querySelector('textarea').value.trim();
+
+    try {
+      await addDoc(collection(db, 'contact_messages'), {
+        name: name,
+        email: email,
+        message: message,
+        timestamp: serverTimestamp(),
+        status: 'new'
+      });
+
+      showToast('Message sent successfully! 🎉', 'success');
+      contactForm.reset();
+
+    } catch (error) {
+      showToast('Something went wrong. Please try again.', 'error');
+      console.error('Error:', error);
+    }
   });
 }
 
