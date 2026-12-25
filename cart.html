@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - Brew Haven Café</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cart-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="module" src="auth-check.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar" style="background: rgba(43, 26, 18, 1);">
+  <div class="nav-container">
+    <h1 class="logo">☕ Brew Haven</h1>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
+      <li>
+        <a href="cart.html" style="position: relative;">
+          🛒 Cart
+          <span id="cartCount" style="
+            position: absolute; top: -8px; right: -12px;
+            background: red; color: white; border-radius: 50%;
+            width: 20px; height: 20px; display: none;
+            align-items: center; justify-content: center; font-size: 0.75rem;
+          ">0</span>
+        </a>
+      </li>
+      <li><a href="login.html" id="authLink">Login</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart Section -->
+<section class="cart-page">
+  <div class="container">
+    <h2 class="section-title">🛒 Your Shopping Cart</h2>
+
+    <div id="cartContent">
+      <!-- Cart items will load here dynamically -->
+    </div>
+
+    <div id="emptyCartMessage" style="display: none; text-align: center; padding: 60px 20px;">
+      <p style="font-size: 4rem; margin-bottom: 20px;">🛒</p>
+      <h3 style="color: #777; margin-bottom: 20px;">Your cart is empty</h3>
+      <a href="index.html#menu" class="btn">Browse Menu</a>
+    </div>
+
+    <div id="cartSummary" class="cart-summary" style="display: none;">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (10%):</span>
+        <span id="tax">$0.00</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total:</span>
+        <span id="total">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="btn btn-full">Proceed to Checkout</button>
+      <button id="clearCartBtn" class="btn-clear">Clear Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-content">
+    <h3>☕ Brew Haven Café</h3>
+    <p>Making every moment better, one cup at a time.</p>
+    <p class="copyright">&copy; 2024 Brew Haven Café. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module" src="cart-script.js"></script>
+</body>
+</html>
