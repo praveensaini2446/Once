@@ -15,24 +15,71 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 });
 
 // Menu tabs
-const tabBtns = document.querySelectorAll('.tab-btn');
-const menuGrids = document.querySelectorAll('.menu-grid');
+import { db } from './firebase-config.js';
+import { 
+  collection, 
+  getDocs,
+  query,
+  orderBy 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tab = btn.getAttribute('data-tab');
+// ===== LOAD MENU FROM FIRESTORE =====
+async function loadMenuFromFirestore() {
+  const categories = ['coffee', 'food', 'desserts'];
+  
+  // Clear existing hardcoded HTML
+  categories.forEach(cat => {
+    const container = document.getElementById(cat);
+    if (container) container.innerHTML = '';
+  });
 
-    tabBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+  try {
+    const menuRef = collection(db, 'menu_items');
+    const snapshot = await getDocs(menuRef);
 
-    menuGrids.forEach(grid => {
-      grid.classList.remove('active');
-      if (grid.id === tab) {
-        grid.classList.add('active');
+    if (snapshot.empty) {
+      console.warn('No menu items found in Firestore');
+      return;
+    }
+
+    snapshot.forEach(docSnap => {
+      const item = docSnap.data();
+      const itemId = docSnap.id;
+
+      const menuItemHTML = `
+        <div class="menu-item">
+          <div class="menu-item-icon">${item.icon}</div>
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <span class="price">$${item.price.toFixed(2)}</span>
+          <button class="add-to-cart-btn" 
+                  data-id="${itemId}" 
+                  data-name="${item.name}" 
+                  data-price="${item.price}"
+                  data-icon="${item.icon}">
+            Add to Cart
+          </button>
+        </div>
+      `;
+
+      const container = document.getElementById(item.category);
+      if (container) {
+        container.insertAdjacentHTML('beforeend', menuItemHTML);
+      } else {
+        console.warn(`No container found for category: ${item.category}`);
       }
     });
-  });
-});
+
+    // Attach cart button listeners AFTER items are loaded
+    attachCartListeners();
+
+  } catch (error) {
+    console.error('Error loading menu:', error);
+  }
+}
+
+// Call this when page loads
+document.addEventListener('DOMContentLoaded', loadMenuFromFirestore);
 
 // Smooth scroll for nav links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
