@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Brew Haven Café</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="profile-style.css">
+<link rel="stylesheet" href="admin-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar" style="background: rgba(43, 26, 18, 1);">
+  <div class="nav-container">
+    <h1 class="logo">☕ Admin Panel</h1>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">View Site</a></li>
+      <li><button id="logoutBtn" class="btn-clear" style="padding: 8px 20px;">Logout</button></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Access Denied -->
+<div id="accessDenied" style="display: none; text-align: center; padding: 150px 20px;">
+  <p style="font-size: 4rem;">🚫</p>
+  <h2 style="color: #e74c3c;">Access Denied</h2>
+  <p style="color: #777; margin: 15px 0;">You don't have permission to view this page.</p>
+  <a href="index.html" class="btn">Back to Home</a>
+</div>
+
+<!-- Admin Content -->
+<section class="profile-page" id="adminContent" style="display: none;">
+  <div class="container">
+
+    <h2 class="section-title" style="text-align: left; margin-bottom: 10px;">Admin Dashboard</h2>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div>
+          <p class="stat-number" id="statOrders">0</p>
+          <p class="stat-label">Total Orders</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div>
+          <p class="stat-number" id="statRevenue">$0</p>
+          <p class="stat-label">Total Revenue</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✉️</div>
+        <div>
+          <p class="stat-number" id="statMessages">0</p>
+          <p class="stat-label">New Messages</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🍽️</div>
+        <div>
+          <p class="stat-number" id="statMenuItems">0</p>
+          <p class="stat-label">Menu Items</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs">
+      <button class="tab active" data-tab="ordersTab">📦 Orders</button>
+      <button class="tab" data-tab="messagesTab">✉️ Messages</button>
+      <button class="tab" data-tab="menuTab">🍽️ Menu Items</button>
+    </div>
+
+    <!-- Orders Tab -->
+    <div id="ordersTab" class="tab-content active">
+      <div class="filter-bar">
+        <select id="orderStatusFilter">
+          <option value="all">All Orders</option>
+          <option value="pending">Pending</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready">Ready</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div id="allOrdersContainer">Loading orders...</div>
+    </div>
+
+    <!-- Messages Tab -->
+    <div id="messagesTab" class="tab-content">
+      <div id="allMessagesContainer">Loading messages...</div>
+    </div>
+
+    <!-- Menu Tab -->
+    <div id="menuTab" class="tab-content">
+      <button id="addMenuItemBtn" class="btn" style="margin-bottom: 20px;">+ Add New Item</button>
+      <div id="allMenuContainer">Loading menu...</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Add/Edit Menu Item Modal -->
+<div id="menuModal" class="modal-overlay" style="display: none;">
+  <div class="modal-box" style="max-width: 450px; text-align: left;">
+    <h2 id="modalTitle">Add Menu Item</h2>
+    <form id="menuItemForm">
+      <input type="hidden" id="menuItemId">
+      <div class="input-group">
+        <label>Name</label>
+        <input type="text" id="itemName" required>
+      </div>
+      <div class="input-group">
+        <label>Category</label>
+        <select id="itemCategory" required>
+          <option value="coffee">Coffee</option>
+          <option value="food">Food</option>
+          <option value="desserts">Desserts</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Description</label>
+        <textarea id="itemDescription" rows="2" required></textarea>
+      </div>
+      <div class="input-group">
+        <label>Price ($)</label>
+        <input type="number" id="itemPrice" step="0.01" required>
+      </div>
+      <div class="input-group">
+        <label>Icon (emoji)</label>
+        <input type="text" id="itemIcon" placeholder="☕" required>
+      </div>
+      <div class="input-group">
+        <label>Rating</label>
+        <input type="number" id="itemRating" step="0.1" min="0" max="5" value="4.5">
+      </div>
+      <div class="input-group">
+        <label><input type="checkbox" id="itemAvailable" checked style="width: auto;"> Available</label>
+      </div>
+      <button type="submit" class="btn" style="width: 100%;">Save Item</button>
+      <button type="button" id="closeModalBtn" class="btn-clear" style="width: 100%; margin-top: 10px;">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="admin-script.js"></script>
+</body>
+</html>
