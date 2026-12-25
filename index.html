@@ -170,7 +170,37 @@
     <p class="copyright">&copy; 2024 Brew Haven Café. All rights reserved.</p>
   </div>
 </footer>
+<!-- Review Modal -->
+<div id="reviewModal" class="modal-overlay" style="display: none;">
+  <div class="modal-box" style="max-width: 450px; text-align: left;">
+    <h2 id="reviewItemName">Write a Review</h2>
+    <form id="reviewForm">
+      <input type="hidden" id="reviewItemId">
+      
+      <div class="input-group">
+        <label>Your Rating</label>
+        <div class="star-rating" id="starRating">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <input type="hidden" id="selectedRating" value="0">
+      </div>
 
+      <div class="input-group">
+        <label>Your Review</label>
+        <textarea id="reviewComment" rows="4" placeholder="Share your experience..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%;">Submit Review</button>
+      <button type="button" id="closeReviewModalBtn" class="btn-clear" style="width: 100%; margin-top: 10px;">Cancel</button>
+      <p id="reviewError" style="color: red; text-align: center; margin-top: 10px;"></p>
+    </form>
+  </div>
+</div>
+  
 <button id="scrollTop" title="Go to top">↑</button>
 
 <script type="module" src="script.js"></script>
