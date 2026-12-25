@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Brew Haven Café</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="profile-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="module" src="auth-check.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar" style="background: rgba(43, 26, 18, 1);">
+  <div class="nav-container">
+    <h1 class="logo">☕ Brew Haven</h1>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="login.html" id="authLink">Login</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile Section -->
+<section class="profile-page">
+  <div class="container">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="avatar-circle">👤</div>
+      <div>
+        <h2 id="userName">Loading...</h2>
+        <p id="userEmail">Email: ...</p>
+        <p id="userPhone">Phone: ...</p>
+      </div>
+      <button id="logoutBtn" class="btn-clear">Logout</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs">
+      <button class="tab active" data-tab="ordersTab">📦 My Orders</button>
+      <button class="tab" data-tab="editTab">✏️ Edit Profile</button>
+    </div>
+
+    <!-- Orders Tab -->
+    <div id="ordersTab" class="tab-content active">
+      <p id="totalOrders" style="color: #777; margin-bottom: 20px;">Total Orders: 0</p>
+      <div id="ordersContainer"></div>
+    </div>
+
+    <!-- Edit Profile Tab -->
+    <div id="editTab" class="tab-content">
+      <form id="editProfileForm" class="edit-form">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="editEmail" disabled>
+        </div>
+        <div class="input-group">
+          <label>Phone</label>
+          <input type="tel" id="editPhone">
+        </div>
+        <div class="input-group">
+          <label>Address</label>
+          <textarea id="editAddress" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn">Save Changes</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script type="module" src="profile-script.js"></script>
+</body>
+</html>
