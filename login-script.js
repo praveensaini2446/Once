@@ -1,4 +1,6 @@
 // Import Firebase modules
+import { sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { 
   getAuth, 
@@ -59,6 +61,9 @@ signupForm.addEventListener('submit', async (e) => {
 
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    await sendEmailVerification(userCredential.user);
+showToast('Verification email sent! Please check your inbox.', 'info');
+
     
     await updateProfile(userCredential.user, { displayName: name });
 
