@@ -313,3 +313,81 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
   applyFadeInAnimation(); // for gallery & testimonials (non-menu items)
 });
+// ============================================
+// CONTACT FORM (with rate limiting)
+// ============================================
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // ===== RATE LIMIT CHECK =====
+    const lastSubmit = localStorage.getItem('lastContactSubmit');
+    const now = Date.now();
+    const cooldownMs = 60000; // 1 minute cooldown
+
+    if (lastSubmit && (now - parseInt(lastSubmit)) < cooldownMs) {
+      const secondsLeft = Math.ceil((cooldownMs - (now - parseInt(lastSubmit))) / 1000);
+      showToast(`Please wait ${secondsLeft} seconds before sending another message`, 'warning');
+      return;
+    }
+
+    const name = contactForm.querySelector('input[type="text"]').value.trim();
+    const email = contactForm.querySelector('input[type="email"]').value.trim();
+    const message = contactForm.querySelector('textarea').value.trim();
+
+    // ===== BASIC VALIDATION =====
+    if (name.length < 2) {
+      showToast('Please enter a valid name', 'error');
+      return;
+    }
+
+    if (message.length < 10) {
+      showToast('Message is too short. Please add more detail.', 'error');
+      return;
+    }
+
+    if (message.length > 1000) {
+      showToast('Message is too long (max 1000 characters)', 'error');
+      return;
+    }
+
+    // ===== BASIC SPAM KEYWORD CHECK =====
+    const spamKeywords = ['viagra', 'casino', 'crypto investment', 'click here now', 'www.'];
+    const messageLower = message.toLowerCase();
+    const containsSpam = spamKeywords.some(keyword => messageLower.includes(keyword));
+
+    if (containsSpam) {
+      showToast('Message flagged as spam. Please revise.', 'error');
+      return;
+    }
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+      await addDoc(collection(db, 'contact_messages'), {
+        name: name,
+        email: email,
+        message: message,
+        timestamp: serverTimestamp(),
+        status: 'new'
+      });
+
+      // Save submission time for rate limiting
+      localStorage.setItem('lastContactSubmit', now.toString());
+
+      showToast('Message sent successfully! 🎉', 'success');
+      contactForm.reset();
+
+    } catch (error) {
+      showToast('Something went wrong. Please try again.', 'error');
+      console.error('Error:', error);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+    }
+  });
+}
