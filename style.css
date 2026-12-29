@@ -932,6 +932,106 @@ footer {
     padding: 1.8rem;
     border-radius: 20px;
   }
+/* ===== MODERN MENU ITEM CARDS ===== */
+.menu-item {
+  background: white;
+  border-radius: 20px;
+  padding: 1.8rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(0,0,0,0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.menu-item:hover::before {
+  transform: scaleX(1);
+}
+
+.menu-item-icon {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover .menu-item-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* Modern rating badge */
+.item-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff8ee;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin: 0.8rem 0;
+  font-size: 0.85rem;
+}
+
+.item-rating .stars {
+  font-weight: 600;
+  color: #e8a540;
+}
+
+.item-rating .review-count {
+  color: #9c8f80;
+}
+
+/* Modern buttons in menu card */
+.menu-item .add-to-cart-btn {
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem 0.3rem 0 0;
+  box-shadow: 0 4px 12px rgba(111,78,55,0.2);
+}
+
+.menu-item .add-to-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(111,78,55,0.3);
+}
+
+.menu-item .review-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid #ece3d8;
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.menu-item .review-btn:hover {
+  background: #f9f4ef;
+  border-color: var(--primary);
+}
 
   .star-rating {
     font-size: 1.8rem;
