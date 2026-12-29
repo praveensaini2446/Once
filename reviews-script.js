@@ -31,6 +31,18 @@ document.addEventListener('click', (e) => {
     resetStars();
 
     document.getElementById('reviewModal').style.display = 'flex';
+document.body.classList.add('modal-open'); // 🔒 lock background scroll
+
+// Auto-scroll textarea into view smoothly when user focuses it (mobile keyboard fix)
+setTimeout(() => {
+  const textarea = document.getElementById('reviewComment');
+  textarea.addEventListener('focus', () => {
+    setTimeout(() => {
+      textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  });
+}, 100);
+
   }
 });
 
