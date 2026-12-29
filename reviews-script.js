@@ -31,24 +31,24 @@ document.addEventListener('click', (e) => {
     resetStars();
 
     document.getElementById('reviewModal').style.display = 'flex';
-document.body.classList.add('modal-open'); // 🔒 lock background scroll
+    document.body.classList.add('modal-open'); // 🔒 lock background scroll
 
-// Auto-scroll textarea into view smoothly when user focuses it (mobile keyboard fix)
-setTimeout(() => {
-  const textarea = document.getElementById('reviewComment');
-  textarea.addEventListener('focus', () => {
+    // Auto-scroll textarea into view smoothly when user focuses it (mobile keyboard fix)
     setTimeout(() => {
-      textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 300);
-  });
-}, 100);
-
+      const textarea = document.getElementById('reviewComment');
+      textarea.addEventListener('focus', () => {
+        setTimeout(() => {
+          textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      });
+    }, 100);
   }
 });
 
 // ===== CLOSE MODAL =====
 document.getElementById('closeReviewModalBtn').addEventListener('click', () => {
   document.getElementById('reviewModal').style.display = 'none';
+  document.body.classList.remove('modal-open'); // 🔓 unlock scroll
 });
 
 // ===== STAR RATING SELECTION =====
@@ -126,6 +126,7 @@ document.getElementById('reviewForm').addEventListener('submit', async (e) => {
 
     alert('✓ Thank you for your review!');
     document.getElementById('reviewModal').style.display = 'none';
+    document.body.classList.remove('modal-open'); // 🔓 unlock scroll on success too
 
     // Reload menu to show updated rating
     location.reload();
