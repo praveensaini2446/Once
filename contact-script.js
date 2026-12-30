@@ -1,4 +1,4 @@
-import { db } from "./firebase-config.js"; import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+ import { db } from "./firebase-config.js"; import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 document.addEventListener('DOMContentLoaded', () => { const contactForm = document.getElementById('contactForm'); const formMessage = document.getElementById('formMessage');
 
@@ -53,4 +53,4 @@ submitBtn.disabled = false;
 setTimeout(() => {
   formMessage.textContent = '';
 }, 5000);
-}); });
+}); }); 
