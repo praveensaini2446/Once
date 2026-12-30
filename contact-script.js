@@ -1,3 +1,13 @@
+import { db } from "./firebase-config.js"; import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+document.addEventListener('DOMContentLoaded', () => { const contactForm = document.getElementById('contactForm'); const formMessage = document.getElementById('formMessage');
+
+if (!contactForm) { console.error('Contact form not found!'); return; }
+
+contactForm.addEventListener('submit', async (e) => { e.preventDefault();
+
+
+
 const lastSubmit = localStorage.getItem('lastContactSubmit');
 const now = Date.now();
 if (lastSubmit && (now - parseInt(lastSubmit)) < 60000) {
@@ -43,3 +53,4 @@ submitBtn.disabled = false;
 setTimeout(() => {
   formMessage.textContent = '';
 }, 5000);
+}); });
